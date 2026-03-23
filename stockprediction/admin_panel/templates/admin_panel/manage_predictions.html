@@ -1,0 +1,11 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>Manage Predictions</h2>
+<ul class="list-group">
+  {% for p in predictions %}
+  <li class="list-group-item">
+    {{ p.stock.ticker }} → Predicted by {{ p.user.username }} on {{ p.created_at }}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

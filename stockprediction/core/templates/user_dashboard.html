@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <!-- Prediction History -->
+    <div class="card mt-4">
+        <div class="card-header bg-primary text-white">Your Prediction History</div>
+        <div class="card-body">
+            {% if predictions %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Stock</th>
+                            <th>Predicted Price</th>
+                            <th>Date</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prediction in predictions %}
+                        <tr>
+                            <td>{{ prediction.stock.ticker }}</td>
+                            <td>{{ prediction.predicted_price }}</td>
+                            <td>{{ prediction.predicted_date }}</td>
+                            <td>{{ prediction.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-muted">No predictions found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Favorite Stocks -->
+    <div class="card mt-4">
+        <div class="card-header bg-success text-white">Your Favorite Stocks</div>
+        <div class="card-body">
+            {% if favorites %}
+                <ul class="list-group">
+                    {% for fav in favorites %}
+                        <li class="list-group-item">
+                            {{ fav.stock.name }} ({{ fav.stock.ticker }})
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">You have no favorite stocks yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

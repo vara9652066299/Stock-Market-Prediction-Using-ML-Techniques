@@ -1,0 +1,19 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>All Predictions</h2>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>ID</th><th>Stock</th><th>User</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+    {% for p in predictions %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.stock.ticker }}</td>
+      <td>{{ p.user.username }}</td>
+      <td>{{ p.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

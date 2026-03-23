@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="mb-4 text-center">👤 User Profile</h3>
+
+        <table class="table table-striped">
+          <tr>
+            <th scope="row">Username</th>
+            <td>{{ user.username }}</td>
+          </tr>
+         
+          <tr>
+            <th scope="row">Email</th>
+            <td>{{ user.email }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Date Joined</th>
+            <td>{{ user.date_joined|date:"M d, Y H:i" }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Last Login</th>
+            <td>{{ user.last_login|date:"M d, Y H:i" }}</td>
+          </tr>
+        </table>
+
+        <div class="d-flex justify-content-between mt-4">
+          <a href="{% url 'change_password' %}" class="btn btn-warning">
+            Change Password
+          </a>
+          <a href="{% url 'logout_user' %}" class="btn btn-danger">
+            Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

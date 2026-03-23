@@ -1,0 +1,35 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-dark text-white text-center">
+          <h4 class="mb-0">Admin Profile</h4>
+        </div>
+        <div class="card-body">
+          <p><strong>Username:</strong> {{ user.username }}</p>
+          <p><strong>Email:</strong> {{ user.email }}</p>
+          
+          <p><strong>Date Joined:</strong> {{ user.date_joined|date:"M d, Y H:i" }}</p>
+          <p><strong>Last Login:</strong> 
+            {% if user.last_login %}
+              {{ user.last_login|date:"M d, Y H:i" }}
+            {% else %}
+              Never logged in
+            {% endif %}
+          </p>
+          <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'change_password' %}" class="btn btn-warning">
+              Change Password
+            </a>
+            <a href="{% url 'logout_admin' %}" class="btn btn-danger">
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

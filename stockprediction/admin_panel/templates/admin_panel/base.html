@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stock Prediction - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{% url 'admin_dashboard' %}">📊 Stock Prediction - Admin Panel</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto">
+
+        <!-- Stock Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="stockDropdown" role="button" data-bs-toggle="dropdown">
+            📈 Stocks
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="stockDropdown">
+            <li><a class="dropdown-item" href="{% url 'add_stock' %}">➕ Add Stock</a></li>
+            <li><a class="dropdown-item" href="{% url 'manage_stocks' %}">⚙ Manage Stocks</a></li>
+          </ul>
+        </li>
+
+        <!-- Users -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'manage_users' %}">👥 Users</a>
+        </li>
+
+        <!-- Predictions -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'manage_predictions' %}">🔮 Predictions</a>
+        </li>
+
+        <!-- Profile Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+            ⚙ Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="{% url 'profile' %}">👤 Profile</a></li>
+            <li><a class="dropdown-item" href="{% url 'change_password' %}">🔑 Change Password</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="{% url 'logout_admin' %}">🚪 Logout</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<main class="container mt-4">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+  <div class="container">
+    <small>💡 Stock Prediction • Powered by Django & Bootstrap with Machine Learning</small>
+  </div>
+</footer>
+
+</body>
+</html>

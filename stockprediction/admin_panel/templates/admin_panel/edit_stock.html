@@ -1,0 +1,10 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>Edit Stock</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a href="{% url 'manage_stocks' %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}

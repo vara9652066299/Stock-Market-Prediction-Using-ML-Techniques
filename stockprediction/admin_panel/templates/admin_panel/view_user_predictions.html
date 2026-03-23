@@ -1,0 +1,29 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>Predictions by {{ user.username }}</h2>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Ticker</th>
+     <th>Predicted Price</th>
+      <th>Predicted Date</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for prediction in predictions %}
+    <tr>
+      <td>{{ prediction.id }}</td>
+      <td>{{ prediction.stock.ticker }}</td>
+      <td>{{ prediction.predicted_price }}</td>
+      <td>{{ prediction.predicted_date }}</td>
+      <td>{{ prediction.created_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4" class="text-center">No predictions found for this user.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{% url 'manage_users' %}" class="btn btn-secondary">Back to Users</a>
+{% endblock %}
